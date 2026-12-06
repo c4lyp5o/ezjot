@@ -4,6 +4,11 @@ All notable changes to ezjot are recorded here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-06
+
+### Changed
+- Dependencies updated to their latest releases, with Biome 2.6.10 as the linter.
+
 ## [2.2.0] - 2026-11-22
 
 ### Upgrading
