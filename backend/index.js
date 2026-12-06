@@ -104,7 +104,7 @@ if (process.env.NODE_ENV === "development") {
 				info: {
 					title: "EZJOT API",
 					description: "Simple secure text sharing",
-					version: "2.2.0",
+					version: "2.2.1",
 				},
 			},
 		}),
