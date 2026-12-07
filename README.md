@@ -57,7 +57,8 @@ The app wipes all pastes itself, weekly on Saturday at 03:00 (container time).
 ezjot works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load balancer) or none. Point the proxy at port 5000 of the container.
 
 - **HTTPS**: serve ezjot over HTTPS so pastes are not sent in the clear.
-- **Client IP**: nothing to set. ezjot reads `X-Forwarded-For` only when the connection comes from a private or loopback address, which is where a proxy on the same host or Docker network connects from. Don't publish its port to the internet directly.
+- **Client IP**: nothing to set for a proxy on the same Docker network or LAN. ezjot reads `X-Forwarded-For` from private and loopback peers (`TRUSTED_PROXIES=private`, the default). For a proxy elsewhere, set `TRUSTED_PROXIES` to its address or subnet; `none` turns forwarding headers off.
+- **Close the port**: with a proxy in front, don't publish port 5000 to the network. Remove `ports:` or bind it to `127.0.0.1`. Otherwise someone can reach ezjot around the proxy and choose their own IP.
 
 ## Limitations
 
