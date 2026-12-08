@@ -4,6 +4,12 @@ All notable changes to ezjot are recorded here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-08
+
+### Changed
+- **The client IP can't be chosen by the client.** ezjot took the leftmost `X-Forwarded-For` entry, which a client behind an appending proxy (nginx's default) could set to anything and get a fresh rate-limit bucket. It now follows the ez standard: `TRUSTED_PROXIES` (default `private`) names the proxies, and the client is the rightmost hop that is not one of them. `none` turns forwarding headers off. A malformed value stops the start, and the effective value is logged at startup.
+- `compose.example.yml` is proxy-neutral: the published `:latest` image on a published port, data in `./<app>-data`, no proxy labels. The README's **Run behind a reverse proxy** section covers the rest.
+
 ## [2.2.1] - 2026-12-06
 
 ### Changed

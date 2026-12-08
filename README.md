@@ -34,17 +34,31 @@ bun start               # serve API + built frontend on port 5000
 bun test                # backend test suite
 ```
 
-## Running as a Docker Container
+## Run with Docker Compose
 
-The Dockerfile builds the frontend, runs the API as a non-root user, and
-auto-creates the database.
+1. Copy the example compose file:
 
-```bash
-docker build . -t ezjot
-docker run -p <desired host port>:5000 -v ezjot-data:/data ezjot:latest
-```
+   ```bash
+   cp compose.example.yml compose.yml
+   ```
+
+2. Start it:
+
+   ```bash
+   docker compose up -d
+   ```
+
+You should see ezjot at http://localhost:5000. Its data lives in `./ezjot-data`; back that folder up.
 
 The app wipes all pastes itself, weekly on Saturday at 03:00 (container time).
+
+## Run behind a reverse proxy
+
+ezjot works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load balancer) or none. Point the proxy at port 5000 of the container.
+
+- **HTTPS**: serve ezjot over HTTPS so pastes are not sent in the clear.
+- **Client IP**: nothing to set for a proxy on the same Docker network or LAN. ezjot reads `X-Forwarded-For` from private and loopback peers (`TRUSTED_PROXIES=private`, the default). For a proxy elsewhere, set `TRUSTED_PROXIES` to its address or subnet; `none` turns forwarding headers off.
+- **Close the port**: with a proxy in front, don't publish port 5000 to the network. Remove `ports:` or bind it to `127.0.0.1`. Otherwise someone can reach ezjot around the proxy and choose their own IP.
 
 ## Limitations
 
