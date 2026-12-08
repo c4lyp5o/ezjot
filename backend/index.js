@@ -9,6 +9,7 @@ import { generalLogger as logger } from "./logger";
 
 import { HealthRoute } from "./routes/health.route";
 import { PasteRoutes } from "./routes/paste.route";
+import { describeTrustedProxies } from "./clientIp.js";
 import { schedule } from "./schedule";
 import { PasteService } from "./services/paste.service";
 
@@ -113,6 +114,7 @@ if (process.env.NODE_ENV === "development") {
 }
 
 try {
+	logger.info(`[server] ${describeTrustedProxies()}`);
 	app.listen(PORT);
 	logger.info(`[server] ✨ EZJOT is running on port ${app.server?.port}`);
 	// Weekly wipe, Saturday 03:00 (was the image's /etc/periodic/weekly cron).

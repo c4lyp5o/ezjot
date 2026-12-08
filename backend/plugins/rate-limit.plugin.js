@@ -8,9 +8,9 @@ export const resetRateLimitBuckets = () => buckets.clear();
 
 // Simple in-memory sliding-window rate limiter.
 // Buckets live in this process only; a restart resets them.
-// Client IP comes from getClientIp(): X-Forwarded-For is only trusted when
-// the direct peer is a reverse proxy (private/loopback), otherwise the real
-// socket peer is used so the limiter can't be spoofed or globally collapsed.
+// Client IP comes from getClientIp() (clientIp.js): X-Forwarded-For is read
+// only from a trusted proxy (TRUSTED_PROXIES, default private), walked from the
+// right, so the limiter can't be spoofed or globally collapsed.
 export const rateLimitHandler = ({ limit = 10, windowMs = 60000 } = {}) => {
 	return ({ request, set, server }) => {
 		const key = getClientIp(request, server);
