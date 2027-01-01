@@ -4,6 +4,9 @@ All notable changes to ezjot are recorded here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Changed
+- Dependencies updated.
+
 ## [2.3.0] - 2026-12-08
 
 ### Changed
